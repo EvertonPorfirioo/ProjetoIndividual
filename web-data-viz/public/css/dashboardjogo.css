@@ -1,0 +1,124 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #22222e, #262641, #303053);
+    color: #fff;
+}
+
+
+
+.sidebar {
+    height: 100%;
+    width: 260px;
+    position: fixed;
+    top: 0;
+   background: linear-gradient(135deg, #060608, #0f0f1a, #1a1a2e);
+    padding-top: 60px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px 8px 8px 32px;
+    font-size: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.sidebar a:hover {
+    color: #f1f1f1;
+}
+
+.containerpai {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+    "ultimapartida chartpartidas geralpartidas"
+    "historico historico charttempo";
+    margin-left: 300px;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+.ultimapartida {grid-area: ultimapartida;}
+.chartpartidas {grid-area: chartpartidas;}
+.geralpartidas {grid-area: geralpartidas;}
+.historico {grid-area: historico;}
+.charttempo {grid-area: charttempo;}
+
+.ultimapartida {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #060608, #0f0f1a, #1a1a2e);
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    width: 300px;
+}
+
+
+
+.geralpartidas {
+   display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #060608, #0f0f1a, #1a1a2e);
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    width: 370px;
+}
+
+.historico {
+   background: linear-gradient(135deg, #060608, #0f0f1a, #1a1a2e);
+    justify-content: center;
+    height: 300px;
+}
+
+.historico-header {
+    justify-self: center;
+    align-self: center;
+    height: 40px;
+    margin-top: 10px;
+    border-bottom: 1px white;
+}
+
+.historico .titulohistorico {
+    display: flex;
+    width: 100%;
+}
+
+.historico .titulohistorico span {
+    display: flex;
+    flex:1;
+    flex-direction: row;
+    justify-content: space-evenly;
+    text-align: center;
+    border: 1px solid white;
+}
+
+.historico .coluna {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 5px;
+}
+
+
+
+
+canvas {
+    background: linear-gradient(135deg, #060608, #0f0f1a, #1a1a2e);
+}
+
+.chartpartidas {
+width: 300px;
+height: 300px;
+}
+
+.charttempo {
+width: 370px;
+height: 300px;
+}

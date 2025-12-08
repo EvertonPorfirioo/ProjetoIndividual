@@ -1,111 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap');
 
 
-/* LOGIN */
+:root {
+
+    --color-primary: #ed145b; 
+    --color-secondary: #32b9cd;
+    --color-dark-gradient-start: #120e3a; 
+    --color-dark-gradient-end: #19476a; 
+    --color-text-light: #f5f5f5; 
+    --color-text-dark: #333333; 
+
+
+    --spacing-base: 15px;
+    --border-radius-base: 10px;
+    --input-height: 45px;
+}
+
+
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  padding: 0;
-  font-family: "poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
 }
 
 .containerpai {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; 
 }
+
+
 
 .container1 {
-  height: 100%;
-  width: 50%;
-  background: linear-gradient(90deg, #120e3a 0%, #19476a 100%);
-  align-items: center;
-}
-
-.container2 {
-  height: 100%;
-  width: 50%;
-  background-image: url("../assets/imgs/GokuLogin.jpg");
-  background-size: cover;
-  background-position: right;
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg, var(--color-dark-gradient-start) 0%, var(--color-dark-gradient-end) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    position: relative; 
 }
 
 .card {
-    margin-top: 30%;
-  display: flex;
-  align-items: center;
-  color: rgb(255, 255, 255);
-  flex-direction: column;
+
+    width: 85%;
+    max-width: 400px; 
+    padding: 40px 30px;
+    background-color: rgba(0, 0, 0, 0.2); 
+    border-radius: var(--border-radius-base);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 .card h2 {
-  margin: 0;
-  font-size: 30px;
+    margin-bottom: 30px; 
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .formulario {
-  display: flex;
-  height: 90%;
-  width: 80%;
-  flex-direction: column;
-}
-
-.formulario span {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.formulario input {
-  border: 2px solid #32b9cd;
-  text-align: center;
-  border-radius: 10px;
-  height: 50px;
-  margin: 0;
-}
-
-.formulario select {
-  border: 2px solid #32b9cd;
-  background-color: white;
-  color: gray;
-  height: 36px;
-  text-align: center;
-  border-radius: 10px;
-  margin: 0;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
 }
 
 .campo {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px; 
 }
+
+.formulario span {
+    font-size: 0.9em;
+    font-weight: 500; 
+    margin-bottom: 5px;
+}
+
+.formulario input,
+.formulario select {
+    border: 1px solid var(--color-secondary); 
+    background-color: var(--color-dark-gradient-start);
+    color: var(--color-text-light);
+    padding: 0 15px; 
+    height: var(--input-height);
+    border-radius: var(--border-radius-base);
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formulario input::placeholder {
+    color: #777; 
+    font-style: italic;
+}
+
+.formulario input:focus {
+    border-color: var(--color-primary); 
+    outline: none;
+    box-shadow: 0 0 8px rgba(50, 185, 205, 0.5); 
+}
+
+
+.formulario a {
+    color: var(--color-secondary);
+    text-align: center;
+    margin-top: var(--spacing-base);
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+.formulario a:hover {
+    color: var(--color-primary);
+}
+
+
+
 
 .botao {
-  cursor: pointer;
-  font-family: "Barlow", sans-serif;
-  border: 0;
-  border-radius: 5px;
-  font-weight: 600;
-  font-size: 18px;
-  color: #fff;
-  background-color: #ed145b;
-  width: 120px;
-  height: 30px;
-  align-self: center;
-  margin-top: 20px;
+    cursor: pointer;
+    font-family: "Barlow", sans-serif;
+    border: none;
+    border-radius: var(--border-radius-base);
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #fff;
+    background-color: var(--color-primary);
+    width: 100%; 
+    max-width: 200px; 
+    height: 45px;
+    align-self: center;
+    margin-top: 30px; 
+    transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
+.botao:hover {
+    background-color: #d1124d; 
+}
+
+.botao:active {
+    transform: scale(0.98);
+}
+
+
+
+
+.container2 {
+    height: 100%;
+    width: 50%;
+    background-image: url("../assets/imgs/GokuLogin.jpg");
+    background-size: cover;
+    background-position: right; 
+}
+
+
+
 .loading-div {
-  width: 50px;
-  display: none;
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; 
+    height: 60px;
+    display: none;
+    z-index: 10;
 }
 
 .loading-div img {
-  height: 50px;
-  width: 50px;
+    height: 100%;
+    width: 100%;
 }
 
 #div_erros_login {
-  display: none;
+    position: absolute;
+    bottom: var(--spacing-base);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
+}
+
+.card_erro {
+    display: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius-base);
+    padding: var(--spacing-base);
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card_erro span {
+    font-size: 1em;
 }

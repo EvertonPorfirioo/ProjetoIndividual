@@ -5,32 +5,72 @@
   src: url(../assets/Saiyan-Sans.ttf);
 }
 
-/* LOGIN */
+/* --- GENERAL RESET & ROOT VARIABLES --- */
+
+:root {
+  /* Color Palette */
+  --color-primary: #ff5722; /* A vibrant orange/red for action (Dragon Ball-esque) */
+  --color-secondary: #00bcd4; /* A light cyan/blue for contrast/accents */
+  --color-dark: #0a0a1a; /* Very dark background */
+  --color-medium: #1f1f3f; /* Slightly lighter dark for contrast */
+  --color-light: #f0f0f0; /* Near white for text/foreground */
+
+  /* Layout Variables */
+  --header-height: 70px;
+  --footer-height: 120px;
+  --container-max-width: 1200px;
+  --spacing-unit: 16px;
+  --border-radius-base: 8px;
+}
+
+* {
+  box-sizing: border-box; /* Crucial for cleaner layout/sizing */
+}
 
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Lato', 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: black;
-   overflow-x: hidden;
+  font-family: 'Barlow', sans-serif; /* Using a single modern font */
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  overflow-x: hidden;
+  line-height: 1.6; /* Improves readability */
 }
 
-:root {
-  --tamanho-header: 80px;
-  --tamanho-banner: calc(100vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
-  --tamanho-simulador: calc(100vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
-  --tamanho-login: calc(100vh - var(--tamanho-header) - var(--tamanho-footer) - 2px);
-  --tamanho-footer: 65px;
+a {
+  text-decoration: none;
+  color: var(--color-secondary);
+  transition: color 0.3s ease; /* Smooth hover effect */
+}
+
+a:hover {
+  color: var(--color-primary);
 }
 
 .container {
   display: flex;
-  width: 80%;
+  width: 90%; /* Increased width for better use of space */
+  max-width: var(--container-max-width); /* Sets a maximum width for large screens */
   margin: auto;
 }
 
+/* --- HEADER / NAVIGATION --- */
+
 .header {
-  height: var(--tamanho-header);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 100;
+  background: transparent;
+  transition: background-color 0.3s ease;
+}
+
+/* Optional: Add a subtle background when scrolling */
+.header.scrolled {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
 }
 
 .header .container {
@@ -39,156 +79,221 @@ body {
   height: 100%;
 }
 
-.header a {
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.agora {
-  font-weight: 800;
+.titulo {
+  font-family: SaiyanSans, sans-serif;
+  color: var(--color-primary); /* Using the primary brand color */
+  font-size: 2.5em;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 2px;
 }
 
 .navbar {
-  width: 300px;
   display: flex;
+  gap: 30px; /* Use gap for spacing instead of fixed width */
   align-items: center;
-  justify-content: space-between;
   list-style: none;
-  color: #ffffff;
-}
-
-.titulo {
-  color: #32b9cd;
-  width: fit-content;
-  font-weight: 500;
-}
-
-.header h1 {
+  padding: 0;
   margin: 0;
 }
 
-/* BANNER */
-
-.banner {
-  height: var(--tamanho-banner);
-  color: white;
+.navbar a {
+  color: var(--color-light);
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 5px 0;
+  position: relative;
 }
 
-/*.banner .VideoIndex {
+.navbar a:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.navbar a:hover:after,
+.agora a:after {
+  transform: scaleX(1);
+}
+
+.agora a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* --- BANNER / HERO SECTION --- */
+
+.banner {
+  min-height: calc(100vh - var(--header-height)); /* Adjusted height calculation */
+  display: flex;
+  align-items: center;
   justify-content: center;
-    width: fit-content;
-    height: 100%;
-  opacity: 85%;
-} */
+  color: white;
+  background-image: url(../assets/imgs/GokuHome.jpg);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); 
+}
 
 .banner .container {
-  justify-content: center;
-  align-items: center;
+  z-index: 2; 
   height: 100%;
   width: 100%;
-  background-image: url(../assets/imgs/FotoCadastro.jpg);
-  background-size: 100% 100%;
+  justify-content: center;
 }
 
 .banner .container p {
-  position: absolute;
-  width: 50%;
-  margin: 0;
-  padding: 0;
-  font-size: 36px;
+  width: 100%;
+  max-width: 600px;
+  font-size: 2.5rem; 
   font-weight: 800;
-  padding-right: 700px;
+  line-height: 1.2;
+  color: var(--color-light); 
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); 
+  text-align: center;
+  padding: 0 20px;
 }
 
-.banner .container span {
-  font-weight: 800;
-}
 
-/* Sobre */
 .sobre {
-  display: flex;
-  background: linear-gradient(to bottom, rgb(0, 0, 0), rgb(61, 61, 61));
-  height: 500px;
-  justify-content: space-between;
+  padding: 80px 0;
+  background: linear-gradient(to bottom, var(--color-dark), var(--color-medium));
 }
 
 .sobre .container {
-  padding-top: 10px;
-  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 50px;
 }
 
 .sobre .box {
-  width: 300px;
-  background-color:transparent;
-  color: white;
-  border-radius: 10%;
-  padding: 10px;
+  flex-basis: 50%;
+  padding: 20px;
+  background-color: transparent;
+  color: var(--color-light);
+}
+
+.sobre .box b {
+  font-size: 1.1em;
+  display: block; 
 }
 
 .sobre .img {
-width: 700px;
-height: 400px;
-background: url(../assets/imgs/DragonBallIndex.jpg);
-background-size: 700px 400px;
-border-radius: 10px;
-margin-top: 40px;
+  flex-basis: 50%;
+  height: 400px;
+  background: url(../assets/imgs/DragonBallIndex.jpg) no-repeat center center/cover;
+  border-radius: var(--border-radius-base);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); 
 }
-
-
-/* MISSÃO VISÃO VALORES */
 
 
 
 .social {
-    background: linear-gradient(to bottom, rgb(61, 61, 61), rgb(0,0,0));
-    display: flex;
-    flex-direction: column;   /* makes children STACK vertically */
-    align-items: center;      /* optional: centers title + container */
-    padding: 40px 0;
-}
-
-.social .container {
-  overflow-x: scroll;
-}
-
-.social .container::-webkit-scrollbar {
-    display: none;
-}
-
-.box img {
-  width: 200px;
-  height: 150px;
-  margin-top: 15px;
-}
-
-.social .container .boxes {
-    display: inline-flex;     /* INLINE FLEX = allows horizontal scroll */
-    gap: 50px;
-    padding: 30px 20px;
-}
-
-.social p {
-  text-align: center;
-}
-
-.social .box {
- background: linear-gradient(to bottom, rgb(40, 40, 40), rgb(0, 0, 0));
- color: white;
+  background: linear-gradient(to top, var(--color-dark), var(--color-medium));
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 500px;
+  padding: 60px 0;
 }
 
-/* FOOTER */
+.social h1 {
+  font-family: SaiyanSans, sans-serif;
+  color: var(--color-primary);
+  font-size: 3em;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.social .container {
+  overflow-x: auto; 
+  padding-bottom: 20px; 
+  justify-content: initial; 
+}
+
+.social .container::-webkit-scrollbar {
+  height: 10px;
+}
+
+.social .container::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+.social .container::-webkit-scrollbar-track {
+  background: var(--color-medium);
+}
+
+.social .container .boxes {
+  display: flex; /* Use flex instead of inline-flex */
+  gap: 40px;
+  padding: 30px 20px;
+}
+
+.social .box {
+  min-width: 300px; /* Defined min-width for consistent sizing */
+  max-width: 350px;
+  background-color: var(--color-medium);
+  border-radius: var(--border-radius-base);
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.social .box:hover {
+  transform: translateY(-10px); /* Lift effect on hover */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.social .box img {
+  width: 100%;
+  height: 200px; /* Fixed height for image consistency */
+  object-fit: cover; /* Ensures image covers area without distortion */
+  border-radius: var(--border-radius-base);
+  margin-bottom: 15px;
+}
+
+.social h4 {
+  color: var(--color-secondary);
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.social p {
+  margin: 0;
+  text-align: left;
+  font-size: 0.95em;
+}
+
+
 
 .footer {
   background-color: #000000;
-  height: 150px;
-  color: #fff;
+  height: var(--footer-height);
+  color: #888; 
   display: flex;
-  font-size: 15px;
+  align-items: center;
 }
 
 .footer .container {
@@ -196,122 +301,48 @@ margin-top: 40px;
   text-align: center;
 }
 
-.footer .container .version {
-  font-size: 12px;
+.footer h4 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.9em;
 }
 
 
-/* FORMULARIO */
-
-.alerta_erro{
-  display: flex;
-  justify-content: flex-end;
-}
-
-.card_erro {
-  display: none;
-  background-color: #fff;
-  color: black;
-  width: 230px;
-  position: fixed;
-  border-radius: 4px;
-  border: #ED145B 3px solid;
-  padding: 10px;
-  margin-right: 10%;
-}
-
-.card_erro #mensagem_erro{
-  font-weight: 500;
-  font-size: 20px;
-}
-
-.formulario .tipo_campo {
-  font-size: 20px;
-  font-weight: 600 !important;
-}
-
-.formulario {
-  display: flex;
-  flex-direction: column;
-}
 
 input {
-  margin-bottom: 10px;
-  border: 2px solid #32b9cd;
+  margin-bottom: var(--spacing-unit);
+  border: 2px solid var(--color-secondary);
+  background-color: var(--color-dark); 
+  color: var(--color-light); 
   padding: 10px;
-  text-align: center;
-  border-radius: 10px;
+  text-align: left;
+  border-radius: var(--border-radius-base);
 }
 
 .btn {
   font-family: "Barlow", sans-serif;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--border-radius-base);
   font-weight: 600;
   font-size: 18px;
   padding: 10px 15px;
   color: white;
-  background-color: #ED145B;
+  background-color: var(--color-primary);
   width: 120px;
   align-self: center;
   margin-top: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
-.loading-div {
-  width: 50px;
-  margin: auto;
-  display: none;
+.btn:hover {
+  background-color: #e64a19; 
 }
 
-.loading-div img {
-  height: 50px;
-  width: 50px;
+.btn:active {
+  transform: scale(0.98);
 }
 
-
-/* ALERTA */
-
-#alerta {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-}
-
-.mensagem-alarme {
-  background-color: white;
-  border-radius: 5px;
-  width: 300px;
-  height: 80px;
-  margin: 10px;
-  padding: 10px 0;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-}
-
-.mensagem-alarme h3 {
-  font-size: 14px;
-  margin: 0;
-}
-
-.mensagem-alarme .informacao {
-  width: 66%;
-}
-
-.alarme-sino {
-  width: 48px;
-  height: 48px;
-  animation-name: bell;
-  animation-duration: 4s;
-  background-image: url('https://cdn-icons-png.flaticon.com/512/1157/1157000.png');
-  background-size: cover;
-  animation-iteration-count: infinite;
-}
-
-@keyframes bell {
-  0%   {transform: rotate(25deg)}
-  25%  {transform: rotate(-25deg)}
-  50%  {transform: rotate(25deg)}
-  75%  {transform: rotate(-25deg)}
-  100% {transform: rotate(25deg)}
+.card_erro {
+  border: var(--color-primary) 3px solid;
 }

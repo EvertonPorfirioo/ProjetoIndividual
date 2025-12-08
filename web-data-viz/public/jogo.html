@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goku vs Freeza</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+     <div id="sidebar" class="sidebar">
+ 
+                <a>Olá, <span id="b_usuario">usuário</span>!</a> <br>
+      <a href="jogo.html">Minigame Freeza</a><br />
+      <a href="dashboardjogo.html">Dashboard jogo</a><br /><br /><br /><br /><br />
+      <a href="index.html">Sair</a>
+    </div>
+
+    <div class="container">
+      <header class="topo">
+        <h1>Bem-vindo ao desafio contra Freeza!</h1>
+        <p class="descricao">
+          Controle o Goku pelo campo usando os botões abaixo. <br />
+          Quando ele alcançar a mesma posição que o Freeza, você causa dano.
+          Derrote o Freeza tirando toda a vida dele!
+        </p>
+      </header>
+
+      <section class="controles">
+        <button onclick="iniciar()">Iniciar</button> <br />
+        <button onclick="vertical()">Andar vertical</button>
+        <button onclick="horizontal()">Andar horizontal</button>
+      </section>
+
+      <section class="jogo">
+        <div id="div_jogo"></div>
+        <div id="div_infos"></div>
+        <div id="div_aviso"></div>
+      </section>
+    </div>
+
+   
+<script>
+   b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+   
+  const div_jogo = document.getElementById("div_jogo");
+  const div_infos = document.getElementById("div_infos");
+  const div_aviso = document.getElementById("div_aviso");
+
+  var campo = [
+    [1,0,0,0,0],
+    [0,0,0,0,0],
+    [0,0,0,0,0],
+    [0,0,0,0,0],
+    [0,0,0,0,2]
+  ];
+
+  var goku = 1;
+  var freeza = 2;
+  var bomba = 3;
+  var vazio = 0;
+  var linhagoku = 0;
+  var colunagoku = 0;
+  var linhafreeza = 4;
+  var colunafreeza = 4;
+  var vidagoku = 40;
+  var vidafreeza = 40;
+  var bombascolocadas = false;
+  var qtdbomba = 4;
+
+  var partida = Date.now();
+  var movimentos = 0;
+  var resultado = 0;
+  var danoRecebido = 0;
+  var inicio = null;
+  var fim = 0;
+  var tempoSegundos = 0;
+  var partidaFinalizada = false;
+
+  function renderBoard() {
+    let jogo = "";
+    for (let i = 0; i < campo.length; i++) {
+      for (let j = 0; j < campo[i].length; j++) {
+        if (campo[i][j] == goku) jogo += `<img src="assets/imgs/goku.png" width="100" height="100">`;
+        else if (campo[i][j] == freeza) jogo += `<img src="assets/imgs/freeza.png" width="100" height="100">`;
+        else if (campo[i][j] == bomba) jogo += `<img src="assets/imgs/bomb.png" width="100" height="100">`;
+        else jogo += `<img src="assets/imgs/vazio.png" width="100" height="100">`;
+      }
+      jogo += `<br>`;
+    }
+    div_jogo.innerHTML = jogo;
+    div_infos.innerHTML = `Vida goku: ${vidagoku} <br>Vida freeza: ${vidafreeza}`;
+  }
+
+  function colocarbombas() {
+    for (let i = 0; i < campo.length; i++) {
+      for (let j = 0; j < campo[i].length; j++) {
+        if (campo[i][j] === bomba) campo[i][j] = vazio;
+      }
+    }
+
+    let colocadas = 0;
+    while (colocadas < qtdbomba) {
+      let linha = Math.floor(Math.random() * campo.length);
+      let coluna = Math.floor(Math.random() * campo[0].length);
+
+      if (
+        campo[linha][coluna] === vazio &&
+        !(linha === linhagoku && coluna === colunagoku) &&
+        !(linha === linhafreeza && coluna === colunafreeza)
+      ) {
+        campo[linha][coluna] = bomba;
+        colocadas++;
+      }
+    }
+
+    bombascolocadas = true;
+  }
+
+  function resetForNewMatch() {
+    campo = [
+      [1,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,2]
+    ];
+    linhagoku = 0;
+    colunagoku = 0;
+    linhafreeza = 4;
+    colunafreeza = 4;
+    vidagoku = 40;
+    vidafreeza = 40;
+    bombascolocadas = false;
+    movimentos = 0;
+    danoRecebido = 0;
+    resultado = 0;
+    tempoSegundos = 0;
+    partidaFinalizada = false;
+    inicio = null;
+    partida = Date.now();
+    renderBoard();
+  }
+
+  function iniciar() {
+    if (inicio === null) {
+      inicio = performance.now();
+    }
+
+    div_aviso.innerHTML = "";
+
+    if (!bombascolocadas) {
+      colocarbombas();
+    }
+
+    renderBoard();
+
+    if (linhagoku == linhafreeza && colunagoku == colunafreeza) {
+      campo[0][0] = goku;
+      campo[4][4] = freeza;
+      linhagoku = 0;
+      colunagoku = 0;
+      vidafreeza -= 10;
+      div_aviso.innerHTML = `Dano no Freeza! Vida restante: ${vidafreeza}`;
+      colocarbombas();
+      renderBoard();
+    }
+
+    if (vidafreeza <= 0 && !partidaFinalizada) {
+      partidaFinalizada = true;
+      fim = performance.now();
+      tempoSegundos = Math.floor((fim - inicio) / 1000);
+      resultado = 1;
+      div_aviso.innerHTML = `Parabéns, você derrotou o Freeza! Tempo: ${tempoSegundos}s`;
+      armazenardados();
+      resetForNewMatch();
+    } else if (vidagoku <= 0 && !partidaFinalizada) {
+      partidaFinalizada = true;
+      fim = performance.now();
+      tempoSegundos = Math.floor((fim - inicio) / 1000);
+      resultado = 0;
+      div_aviso.innerHTML = `Derrota, Freeza ganhou! Tempo: ${tempoSegundos}s`;
+      armazenardados();
+      resetForNewMatch();
+    }
+  }
+
+  function vertical() {
+    if (partidaFinalizada) return;
+    movimentos++;
+    if (linhagoku + 1 < campo.length) {
+      if (campo[linhagoku + 1][colunagoku] == bomba) {
+        vidagoku -= 10;
+        danoRecebido += 10;
+        div_aviso.innerHTML = `Você pisou numa bomba! Vida restante: ${vidagoku}`;
+        campo[linhagoku][colunagoku] = vazio;
+        linhagoku = 0;
+        colunagoku = 0;
+        campo[0][0] = goku;
+        renderBoard();
+        if (vidagoku <= 0) iniciar();
+        return;
+      }
+
+      campo[linhagoku][colunagoku] = vazio;
+      linhagoku++;
+      campo[linhagoku][colunagoku] = goku;
+    }
+    iniciar();
+  }
+
+  function horizontal() {
+    if (partidaFinalizada) return;
+    movimentos++;
+    if (colunagoku + 1 < campo[0].length) {
+      if (campo[linhagoku][colunagoku + 1] == bomba) {
+        vidagoku -= 10;
+        danoRecebido += 10;
+        div_aviso.innerHTML = `Você pisou numa bomba! Vida restante: ${vidagoku}`;
+        campo[linhagoku][colunagoku] = vazio;
+        linhagoku = 0;
+        colunagoku = 0;
+        campo[0][0] = goku;
+        renderBoard();
+        if (vidagoku <= 0) iniciar();
+        return;
+      }
+
+      campo[linhagoku][colunagoku] = vazio;
+      colunagoku++;
+      campo[linhagoku][colunagoku] = goku;
+    }
+    iniciar();
+  }
+
+  function armazenardados() {
+    var fkUsuario = Number(sessionStorage.ID_USUARIO) 
+
+    fetch("/partidas/armazenar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fkUsuarioServer: fkUsuario,
+        movimentosServer: movimentos,
+        tempoSegundosServer: tempoSegundos,
+        danoRecebidoServer: danoRecebido,
+        resultadoServer: resultado
+      })
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Server error");
+      return res.json();
+    })
+    .then(json => {
+      console.log("Saved:", json);
+      div_aviso.innerHTML += "<br>Resultado salvo.";
+    })
+    .catch(err => {
+      console.error(err);
+      div_aviso.innerHTML += "<br>Erro ao salvar resultado.";
+    });
+
+    return false;
+  }
+
+  renderBoard();
+</script>
+  </body>
+  </html>

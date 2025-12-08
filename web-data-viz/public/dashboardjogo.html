@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/dashboardjogo.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title>Document</title>
+  </head>
+  <body onload="atualizardash()">
+    <div id="sidebar" class="sidebar">
+      <a href="">Usuário</a><br /><br /><br />
+      <a href="jogo.html">Minigame Freeza</a><br />
+      <a href="dashboardjogo.html">Dashboard jogo</a
+      ><br /><br /><br /><br /><br />
+      <a href="index.html">Sair</a>
+    </div>
+
+    <div class="containerpai">
+      <div class="ultimapartida">
+        <h1>ÚLTIMA PARTIDA</h1>
+        <div id="kpimovimentos">Movimentos:</div>
+        <div id="kpitempo">Tempo:</div>
+        <div id="kpidanorecebido">Dano recebido:</div>
+        <div id="kpiresultado">Resultado:</div>
+      </div>
+
+      <div class="chartpartidas">
+        <canvas id="resultadopartidas"></canvas>
+      </div>
+
+      <div class="geralpartidas">
+         <H1>STATS GERAIS</H1>
+        <span id="totalpartidas">Partidas jogadas:</span> <br />
+        <span id="mediamovimentos">Média de movimentos:</span><br />
+        <span id="mediatempo">Média de tempo: </span> <br />
+        <span id="mediavitorias">Média de vitórias:</span> <br />
+        <span id="totaldano">Dano total recebido:</span> <br />
+      </div>
+
+      <div class="historico">
+        <div class="historico-header"> <H1>HISTÓRICO DE PARTIDAS</H1></div>
+
+        <div class="historico-body">
+          <div class="titulohistorico">
+            <div class="coluna">
+            <label for="partida" id="lab">Partida</label>
+            <span id="partida"></span>
+          </div>
+
+          <div class="coluna">
+            <label for="resultado" id="lab">Resultado</label>
+            <span id="resultado"></span>
+            </div>
+
+             <div class="coluna">
+            <label for="movimentos" id="lab">Movimentos</label>
+            <span id="movimentos"></span>
+             </div>
+
+             <div class="coluna">
+            <label for="tempo" id="lab">Tempo</label>
+            <span id="tempo"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charttempo">
+        <canvas id="tempopartidas"></canvas>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+function atualizardash() {
+  ultimapartida();
+  geralpartidas();
+  contarresultado();
+  buscarHistorico();
+  tempopartidas();
+}
+
+/* ELEMENTS */
+var movimentos = document.getElementById("kpimovimentos");
+var tempo = document.getElementById("kpitempo");
+var danorecebido = document.getElementById("kpidanorecebido");
+var resultado = document.getElementById("kpiresultado");
+
+var totalpartida = document.getElementById("totalpartidas");
+var mediamovimentos = document.getElementById("mediamovimentos");
+var mediatempo = document.getElementById("mediatempo");
+var mediavitorias = document.getElementById("mediavitorias");
+var totaldano = document.getElementById("totaldano");
+
+var historicopartida = document.getElementById("partida");
+var historicoresultado = document.getElementById("resultado");
+var historicomovimentos = document.getElementById("movimentos");
+var historicotempo = document.getElementById("tempo");
+
+var graficoResultado = null;
+var graficoTempo = null;
+
+
+
+function ultimapartida() {
+  var fk = sessionStorage.ID_USUARIO
+
+  fetch(`/partidas/ultimapartida?fkUsuario=${fk}`)
+    .then(res => res.json())
+    .then(ultima => {
+
+      if (ultima) {
+
+        movimentos.innerHTML = `Movimentos: ${ultima.movimentos}`;
+        tempo.innerHTML = `Tempo: ${ultima.tempoSegundos}s`;
+        danorecebido.innerHTML = `Dano recebido: ${ultima.danoRecebido}`;
+
+        if (ultima.resultado == 1) {
+          resultado.innerHTML = `Resultado: Vitória`;
+        } else {
+          resultado.innerHTML = `Resultado: Derrota`;
+        }
+
+      } else {
+        console.log("Nenhuma última partida encontrada");
+      }
+
+    })
+    .catch(err => console.error("Erro ultimapartida:", err));
+}
+
+
+function geralpartidas() {
+  var fk = sessionStorage.ID_USUARIO
+
+  fetch(`/partidas/geralpartidas?fkUsuario=${fk}`)
+    .then(res => res.json())
+    .then(dados => {
+
+      if (dados) {
+
+        totalpartida.innerHTML = `Partidas jogadas: ${dados.totalPartidas}`;
+        mediavitorias.innerHTML = `Vitórias: ${dados.totalVitorias}`;
+        mediamovimentos.innerHTML = `Média movimentos: ${Number(dados.mediaMovimentos).toFixed(1)}`;
+        mediatempo.innerHTML = `Média tempo: ${Number(dados.mediaTempo).toFixed(1)}s`;
+        totaldano.innerHTML = `Dano total: ${dados.totalDanoRecebido}`;
+
+      } else {
+        console.log("Dados gerais não encontrados");
+      }
+
+    })
+    .catch(err => console.error("Erro geralpartidas:", err));
+}
+
+
+function contarresultado() {
+  var fk = sessionStorage.ID_USUARIO
+
+  fetch(`/partidas/contarresultado?fkUsuario=${fk}`)
+    .then(res => res.json())
+    .then(dados => {
+
+      if (dados) {
+
+        var ctx = document.getElementById("resultadopartidas").getContext("2d");
+
+                if (graficoResultado != null) {
+          graficoResultado.destroy();
+        }
+
+       graficoResultado= new Chart(ctx, {
+          type: "pie",
+          data: {
+            labels: ["Vitórias", "Derrotas"],
+            datasets: [{
+              data: [
+                dados.totalVitorias,
+                dados.totalDerrotas
+              ]
+            }]
+          }
+        });
+
+      } else {
+        console.log("Nenhum resultado encontrado");
+      }
+
+    })
+    .catch(err => console.error("Erro contarresultado:", err));
+}
+
+
+function buscarHistorico() {
+  var fk = sessionStorage.ID_USUARIO
+
+  fetch(`/partidas/historico?fkUsuario=${fk}`)
+    .then(res => res.json())
+    .then(dados => {
+
+      if (dados && dados.length > 0) {
+
+        historicopartida.innerHTML = ``;
+        historicoresultado.innerHTML = ``;
+        historicomovimentos.innerHTML = ``;
+        historicotempo.innerHTML = ``;
+
+        for (var i = 0; i < dados.length; i++) {
+
+          historicopartida.innerHTML += `${dados[i].idPartida}<br>`;
+          historicomovimentos.innerHTML += `${dados[i].movimentos}<br>`;
+          historicotempo.innerHTML += `${dados[i].tempoSegundos}s<br>`;
+
+          if (dados[i].resultado == 1) {
+            historicoresultado.innerHTML += `Vitória<br>`;
+          } else {
+            historicoresultado.innerHTML += `Derrota<br>`;
+          }
+
+        }
+
+      } else {
+        console.log("Histórico vazio");
+      }
+
+    })
+    .catch(err => console.error("Erro buscarHistorico:", err));
+}
+
+
+function tempopartidas() {
+  var fk = sessionStorage.ID_USUARIO
+
+  fetch(`/partidas/tempopartidas?fkUsuario=${fk}`)
+    .then(res => res.json())
+    .then(dados => {
+
+      if (dados && dados.length > 0) {
+
+        var labels = [];
+        var tempos = [];
+
+
+        for (var i = 0; i < dados.length; i++) {
+          labels.push(`Partida ${dados[i].idPartida}`);
+          tempos.push(dados[i].tempoSegundos);
+        }
+
+        var ctx = document.getElementById("tempopartidas").getContext("2d");
+
+                if (graficoTempo != null) {
+          graficoTempo.destroy();
+        }
+
+
+       graficoTempo = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: labels,
+        datasets: [{
+  label: `Tempo por partida (s)`,
+  data: tempos
+}]
+
+          },
+          options: {
+             maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+
+      } else {
+        console.log("Sem dados de tempo");
+      }
+
+    })
+    .catch(err => console.error("Erro tempopartidas:", err));
+}
+
+
+atualizardash();
+</script>

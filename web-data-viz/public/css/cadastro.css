@@ -1,109 +1,235 @@
-/* LOGIN */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap');
+
+
+
+:root {
+
+    --color-primary: #000000; 
+    --color-secondary: #32b9cd; 
+    --color-image-overlay: rgba(0, 0, 0, 0.4);
+
+
+    --color-reg-gradient-start: #120e3a; 
+    --color-reg-gradient-end: #7f8638; 
+    
+    --color-text-light: #f5f5f5; 
+
+ 
+    --spacing-base: 15px;
+    --border-radius-base: 10px;
+    --input-height: 45px;
+}
+
+
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  padding: 0;
-  font-family: "poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
 }
 
 .containerpai {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
 }
+
+
 
 .container1 {
-  height: 100%;
-  width: 50%;
-  background-image: url("../assets/imgs/FotoCadastro.jpg");
-  background-size: cover;
+    height: 100%;
+    width: 50%;
+    background-image: url("../assets/imgs/FotoCadastro.jpg");
+    background-size: cover;
+    background-position: center; 
+    position: relative;
 }
+
+
+.container1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-image-overlay);
+}
+
+
 
 .container2 {
-  height: 100%;
-  width: 50%;
-  background: linear-gradient(to bottom, #120e3a 0%, #716b3a 100%);
-  align-items: center;
+    height: 100%;
+    width: 50%;
+  
+    background: linear-gradient(to bottom, var(--color-reg-gradient-start) 0%, var(--color-reg-gradient-end) 100%);
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    position: relative; 
 }
 
-
 .card {
-    margin-top: 20%;
-  display: flex;
-  align-items: center;
-  color: rgb(255, 255, 255);
-  flex-direction: column;
+
+    width: 90%;
+    max-width: 450px;
+    padding: 30px 40px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-base);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 .card h2 {
-  margin: 0;
-  font-size: 30px;
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 700;
 }
 
 .formulario {
-  display: flex;
-  height: 90%;
-  width: 80%;
-  flex-direction: column;
-}
-
-.formulario span {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.formulario input {
-  border: 2px solid #000000;
-  text-align: center;
-  border-radius: 10px;
-  height: 50px;
-  margin: 0;
-}
-
-.formulario select {
-  border: 2px solid #ffffff;
-  background-color: white;
-  color: gray;
-  height: 36px;
-  text-align: center;
-  border-radius: 10px;
-  margin: 0;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
 }
 
 .campo {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
 }
+
+
+.formulario input,
+.formulario select {
+    border: 1px solid var(--color-secondary);
+    background-color: var(--color-reg-gradient-start);
+    color: var(--color-text-light);
+    padding: 0 15px;
+    height: var(--input-height);
+    border-radius: var(--border-radius-base);
+    font-size: 1em;
+    text-align: left; 
+    margin: 0;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formulario input::placeholder {
+    color: #777;
+    font-style: italic;
+    text-align: left;
+}
+
+.formulario input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 8px rgba(50, 185, 205, 0.5);
+}
+
+
+.formulario .campo:last-of-type {
+    margin-top: 15px;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-base);
+}
+
+
 
 .botao {
-  cursor: pointer;
-  font-family: "Barlow", sans-serif;
-  border: 0;
-  border-radius: 5px;
-  font-weight: 600;
-  font-size: 18px;
-  color: #fff;
-  background-color: #ed145b;
-  width: 120px;
-  height: 30px;
-  align-self: center;
-  margin-top: 20px;
+    cursor: pointer;
+    font-family: "Barlow", sans-serif;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius-base);
+    font-weight: 600;
+    font-size: 1.1em;
+    width: 100%;
+    max-width: 250px;
+    height: 45px;
+    align-self: center;
+    margin-top: 0;
+    transition: background-color 0.3s ease, transform 0.1s ease, color 0.3s ease;
 }
 
+.campo button.botao {
+    color: #fff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.campo button.botao:hover {
+    background-color: #d1124d;
+    transform: scale(1.02);
+}
+
+
+.campo a.botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    background-color: transparent;
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    font-size: 1em;
+}
+
+.campo a.botao:hover {
+    background-color: rgba(50, 185, 205, 0.1);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+
+
 .loading-div {
-  width: 50px;
   display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    z-index: 10;
 }
 
 .loading-div img {
-  height: 50px;
-  width: 50px;
+    height: 100%;
+    width: 100%;
 }
 
 #div_erros_login {
-  display: none;
+    position: absolute;
+    bottom: var(--spacing-base);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
+}
+
+.card_erro {
+    display: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius-base);
+    padding: var(--spacing-base);
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card_erro span {
+    font-size: 1em;
 }
